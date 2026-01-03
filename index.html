@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trắc nghiệm khả năng chấp nhận rủi ro đầu tư</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f97316;
+      --low: #16a34a;
+      --medium: #eab308;
+      --high: #ef4444;
+
+      --bg: #e5e7eb;
+      --bg-inner: #f9fafb;
+      --card-bg: #ffffff;
+      --card-elevated: #f3f4f6;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --shadow-strong: 0 18px 45px rgba(15,23,42,0.16);
+      --chip-bg: #e0edff;
+      --chip-border: #bfdbfe;
+      --risk-bg: #f9fafb;
+    }
+    html[data-theme="dark"] {
+      --bg: #020617;
+      --bg-inner: #020617;
+      --card-bg: #020617;
+      --card-elevated: #020617;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --shadow-strong:
+        0 22px 45px rgba(15,23,42,0.9),
+        0 0 0 1px rgba(15,23,42,0.8);
+      --chip-bg: rgba(37,99,235,0.12);
+      --chip-border: rgba(129,140,248,0.6);
+      --risk-bg: rgba(15,23,42,0.96);
+    }
+
+    *{box-sizing:border-box;}
+
+    body{
+      margin:0;
+      padding:24px 12px 40px;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:radial-gradient(circle at top,#e5e7eb,#cbd5f5);
+      color:var(--text);
+      transition:background .25s,color .25s;
+    }
+    html[data-theme="dark"] body{
+      background:radial-gradient(circle at top,#1f2937,#020617 55%);
+    }
+
+    .container{max-width:1080px;margin:0 auto;}
+    .app-card{
+      background:var(--card-bg);
+      border-radius:24px;
+      padding:24px 24px 28px;
+      border:1px solid var(--border);
+      box-shadow:var(--shadow-strong);
+    }
+
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:20px;
+      margin-bottom:24px;
+    }
+
+    .title-block h1{
+      margin:0 0 4px;
+      font-size:24px;
+      letter-spacing:.03em;
+      text-transform:uppercase;
+      color:var(--text);
+      white-space:nowrap;           /* không cho rớt dòng */
+    }
+
+    .title-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:4px 10px;
+      border-radius:999px;
+      background:var(--chip-bg);
+      border:1px solid var(--chip-border);
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.11em;
+      color:#1d4ed8;
+      white-space:nowrap;          /* không cho rớt dòng */
+    }
+    html[data-theme="dark"] .title-chip{color:#bfdbfe;}
+
+    .title-chip span.dot{
+      width:8px;height:8px;border-radius:50%;
+      background:#22c55e;
+      box-shadow:0 0 0 6px rgba(34,197,94,.25);
+    }
+
+    .meta{font-size:12px;color:var(--muted);margin-top:6px;}
+
+    .header-right{
+      text-align:right;
+      font-size:12px;
+      color:var(--muted);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      align-items:flex-end;
+    }
+
+    .header-badge strong{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:5px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:var(--card-elevated);
+      color:var(--text);
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      white-space:nowrap;          /* 13 câu hỏi · 5 mức rủi ro không rớt dòng */
+    }
+    .header-badge strong span.icon{font-size:14px;}
+
+    .theme-toggle{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:4px;
+      border-radius:999px;
+      background:var(--card-elevated);
+      border:1px solid var(--border);
+      cursor:pointer;
+      font-size:11px;
+    }
+    .theme-toggle span{
+      padding:4px 8px;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+    }
+    .theme-toggle span.active{
+      background:var(--primary);
+      color:#fff;
+    }
+
+    .intro-grid{
+      display:grid;
+      grid-template-columns:minmax(0,2.1fr) minmax(0,1.3fr);
+      gap:18px;
+      margin-bottom:22px;
+    }
+
+    .intro-card,.howto-card{
+      background:var(--card-elevated);
+      border-radius:18px;
+      padding:14px 16px;
+      border:1px solid var(--border);
+    }
+    .intro-card h2,.howto-card h2{
+      margin:0 0 4px;
+      font-size:15px;
+      letter-spacing:.03em;
+      text-transform:uppercase;
+      color:var(--text);
+    }
+    .intro-card p,.howto-card p{
+      margin:3px 0;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .howto-list{margin:6px 0 0;padding-left:16px;font-size:13px;color:var(--muted);}
+    .howto-list li{margin-bottom:2px;}
+
+    .question-grid{
+      display:grid;
+      grid-template-columns:minmax(0,2.1fr) minmax(0,1.3fr);
+      gap:18px;
+      align-items:flex-start;
+    }
+
+    .questions-panel{
+      background:var(--bg-inner);
+      border-radius:18px;
+      border:1px solid var(--border);
+      padding:14px 16px 16px;
+      max-height:72vh;
+      overflow-y:auto;
+      scrollbar-width:thin;
+      scrollbar-color:#9ca3af transparent;
+    }
+    .questions-panel::-webkit-scrollbar{width:6px;}
+    .questions-panel::-webkit-scrollbar-thumb{
+      background:#9ca3af;border-radius:999px;
+    }
+
+    .questions-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:6px;
+    }
+    .questions-title h3{
+      margin:0;
+      font-size:14px;
+      text-transform:uppercase;
+      letter-spacing:.09em;
+      color:var(--muted);
+    }
+    .q-badge{font-size:11px;color:var(--muted);white-space:nowrap;}
+
+    .question{
+      background:var(--card-bg);
+      border-radius:12px;
+      padding:10px 11px;
+      border:1px solid var(--border);
+      margin-bottom:8px;
+    }
+    .question h4{margin:0 0 4px;font-size:13px;color:var(--text);}
+    .q-index{
+      font-size:10px;text-transform:uppercase;
+      letter-spacing:.14em;color:var(--muted);
+      margin-bottom:4px;
+    }
+
+    .options label{
+      display:block;
+      font-size:13px;
+      color:var(--muted);
+      padding:2px 4px;
+      border-radius:6px;
+      cursor:pointer;
+      transition:background .15s,color .15s,border .15s;
+      border:1px solid transparent;
+    }
+    .options label:hover{
+      background:rgba(37,99,235,.06);
+      border-color:rgba(37,99,235,.35);
+      color:var(--text);
+    }
+    .options input{margin-right:6px;accent-color:var(--primary);}
+
+    .score-panel{
+      background:var(--bg-inner);
+      border-radius:18px;
+      border:1px solid var(--border);
+      padding:14px 16px 16px;
+    }
+    .score-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:8px;
+    }
+    .score-title{
+      font-size:13px;
+      letter-spacing:.09em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .score-total{font-size:13px;color:var(--text);}
+    .score-total span{font-weight:600;color:var(--accent);}
+
+    .btn-row{display:flex;gap:8px;margin-bottom:12px;}
+    button{
+      border:none;border-radius:999px;
+      padding:7px 14px;font-size:13px;
+      cursor:pointer;
+      display:inline-flex;align-items:center;gap:6px;
+      white-space:nowrap;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:#fff;
+      box-shadow:0 10px 22px rgba(37,99,235,.35);
+    }
+    .btn-primary:hover{filter:brightness(1.05);}
+    .btn-ghost{
+      background:var(--card-bg);
+      color:var(--muted);
+      border:1px solid var(--border);
+    }
+    .btn-ghost:hover{background:var(--card-elevated);color:var(--text);}
+
+    .risk-visual{
+      margin-bottom:10px;
+      display:none;
+      background:var(--risk-bg);
+      border-radius:14px;
+      padding:10px 11px;
+      border:1px solid var(--border);
+    }
+    .risk-label{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:6px;
+    }
+    .risk-label-left{
+      display:flex;align-items:center;gap:8px;
+      font-size:13px;color:var(--text);
+    }
+    .risk-label-left span.icon{font-size:18px;}
+    .risk-label-right{
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      color:var(--muted);
+    }
+
+    .risk-bar-wrapper{
+      background:var(--bg-inner);
+      border-radius:999px;
+      overflow:hidden;
+      height:14px;
+      border:1px solid var(--border);
+    }
+    .risk-bar-fill{
+      height:100%;width:0%;
+      background:linear-gradient(90deg,var(--low),var(--medium),var(--high));
+      transition:width .55s ease-out;
+    }
+    .risk-scale{
+      display:flex;
+      justify-content:space-between;
+      font-size:10px;
+      margin-top:3px;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.09em;
+    }
+
+    .risk-circle-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-top:7px;
+      gap:10px;
+    }
+    .risk-circle{
+      width:70px;height:70px;border-radius:50%;
+      border:4px solid var(--low);
+      display:flex;align-items:center;justify-content:center;
+      font-size:14px;font-weight:600;
+      color:var(--text);text-transform:uppercase;
+      background:radial-gradient(circle at top,rgba(34,197,94,.2),var(--bg-inner));
+    }
+    .risk-circle.low{border-color:var(--low);}
+    .risk-circle.medium{border-color:var(--medium);}
+    .risk-circle.high{border-color:var(--high);}
+    .risk-desc{font-size:12px;color:var(--muted);max-width:190px;line-height:1.5;}
+
+    .result-text{
+      font-size:12px;color:var(--text);
+      background:var(--card-bg);
+      border-radius:10px;
+      padding:9px 10px;
+      border:1px solid var(--border);
+      min-height:40px;
+      margin-top:8px;
+    }
+
+    .portfolio-suggestion{
+      margin-top:10px;
+      border-radius:14px;
+      padding:10px 11px;
+      background:var(--card-elevated);
+      border:1px solid var(--border);
+      font-size:12px;
+      color:var(--muted);
+      display:none;
+    }
+    .portfolio-suggestion strong{color:var(--text);}
+    .portfolio-tags{
+      margin-top:6px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+    }
+    .tag{
+      font-size:11px;
+      padding:3px 8px;
+      border-radius:999px;
+      border:1px solid var(--border);
+    }
+    .tag.low{border-color:var(--low);color:var(--low);}
+    .tag.medium{border-color:var(--medium);color:var(--medium);}
+    .tag.high{border-color:var(--high);color:var(--high);}
+
+    .disclaimer{
+      margin-top:16px;
+      font-size:11px;
+      color:var(--muted);
+      border-top:1px solid var(--border);
+      padding-top:10px;
+    }
+
+    @media(max-width:880px){
+      .intro-grid,.question-grid{grid-template-columns:minmax(0,1fr);}
+      .header{flex-direction:column;align-items:flex-start;}
+      .header-right{text-align:left;align-items:flex-start;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="app-card">
+      <div class="header">
+        <div class="title-block">
+          <div class="title-chip">
+            <span class="dot"></span>
+            <span>Risk Profile Check</span>
+          </div>
+          <h1>TRẮC NGHIỆM TỰ ĐÁNH GIÁ KHẢ NĂNG CHẤP NHẬN RỦI RO ĐẦU TƯ</h1>
+          <div class="meta">
+            Khảo sát được tham khảo từ Grable, J. E., &amp; Lytton, R. H. (1999). Nguồn danh mục đầu tư: topi.vn.
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="header-badge">
+            <strong><span class="icon">📊</span>13 câu hỏi · 5 mức rủi ro</strong>
+          </div>
+          <div class="theme-toggle" onclick="toggleTheme()">
+            <span id="lightBtn" class="active">☀️ Sáng</span>
+            <span id="darkBtn">🌙 Tối</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-grid">
+        <div class="intro-card">
+          <h2>Giới thiệu</h2>
+          <p>Bạn muốn cải thiện tài chính cá nhân? Hãy bắt đầu bằng cách làm bài kiểm tra sau đây để hiểu về khả năng chấp nhận rủi ro khi đầu tư của bản thân.</p>
+          <p>Bạn có thể làm bài trắc nghiệm này một mình hoặc tham khảo ý kiến của một chuyên gia tài chính.</p>
+        </div>
+        <div class="howto-card">
+          <h2>Cách làm</h2>
+          <ul class="howto-list">
+            <li>Chọn câu trả lời mô tả gần đúng nhất với tính cách của bạn.</li>
+            <li>Không có câu trả lời đúng hay sai; hãy thành thật với bản thân.</li>
+            <li>Sau khi trả lời xong, bấm “Tính điểm” để xem mức rủi ro và gợi ý danh mục.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="question-grid">
+        <!-- Câu hỏi – giữ nguyên từ PDF -->
+        <div class="questions-panel">
+          <div class="questions-title">
+            <h3>Bộ câu hỏi</h3>
+            <div class="q-badge">13 câu hỏi · 1 lựa chọn/câu</div>
+          </div>
+
+          <!-- 1 đến 13 giống hệt nội dung PDF, đã lấy từ trang bạn gửi [page:1][page:2] -->
+          <!-- (giữ đoạn câu hỏi như bản ở tin nhắn trước, không đổi) -->
+          <!-- Bắt đầu Câu 1 -->
+          <div class="question">
+            <div class="q-index">Câu 1</div>
+            <h4>Người thân nhất của bạn sẽ mô tả bạn là người chấp nhận rủi ro như thế nào?</h4>
+            <div class="options">
+              <label><input type="radio" name="q1" value="4"> a) Một con bạc khô máu</label>
+              <label><input type="radio" name="q1" value="3"> b) Sẵn sàng chấp nhận rủi ro sau khi nghiên cứu đầy đủ</label>
+              <label><input type="radio" name="q1" value="2"> c) Dè dặt</label>
+              <label><input type="radio" name="q1" value="1"> d) Một người né tránh rủi ro</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="q-index">Câu 2</div>
+            <h4>Bạn đang tham gia một chương trình trò chơi truyền hình thực tế mà không phải do TC tổ chức và bạn có thể chọn một trong các lựa chọn sau. Bạn sẽ chọn:</h4>
+            <div class="options">
+              <label><input type="radio" name="q2" value="1"> a) 20,000,000 VND tiền mặt</label>
+              <label><input type="radio" name="q2" value="2"> b) Cơ hội 50% để giành được 100,000,000 VND</label>
+              <label><input type="radio" name="q2" value="3"> c) Cơ hội 25% để giành được 200,000,000 VND</label>
+              <label><input type="radio" name="q2" value="4"> d) Cơ hội 5% để giành được 2,000,000,000 VND</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="q-index">Câu 3</div>
+            <h4>Bạn vừa hoàn thành việc tiết kiệm cho một kỳ nghỉ "chỉ có một lần trong đời". Ba tuần trước chuyến đi thì TC đuổi việc bạn (à mình quên nói là bạn đang làm việc cho tập đoàn TC). Bạn đang cay vì bị đuổi việc, nhưng bạn chợt nhớ ra bạn còn chuyến đi. bạn sẽ:</h4>
+            <div class="options">
+              <label><input type="radio" name="q3" value="1"> a) Hủy bỏ kỳ nghỉ</label>
+              <label><input type="radio" name="q3" value="2"> b) Đi một kỳ nghỉ khiêm tốn hơn</label>
+              <label><input type="radio" name="q3" value="3"> c) Đi theo lịch trình, vì bạn cần thời gian để chuẩn bị tìm công việc mới</label>
+              <label><input type="radio" name="q3" value="4"> d) YOLO và kéo dài kì nghỉ, vì đây có thể là cơ hội cuối cùng để bạn đi chơi hạng “thương gia”</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="q-index">Câu 4</div>
+            <h4>Tự nhiên TC bất ngờ tặng bạn 400,000,000 VND để đầu tư, bạn sẽ:</h4>
+            <div class="options">
+              <label><input type="radio" name="q4" value="1"> a) Bỏ tiền vào ngân hàng, hoặc gửi tiết kiệm</label>
+              <label><input type="radio" name="q4" value="2"> b) Đầu tư vào trái phiếu chất lượng cao an toàn hoặc quỹ đầu tư trái phiếu</label>
+              <label><input type="radio" name="q4" value="3"> c) Đầu tư vào cổ phiếu hoặc quỹ đầu tư cổ phiếu</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="q-index">Câu 5</div>
+            <h4>Về mặt kinh nghiệm, bạn cảm thấy như thế nào khi đầu tư vào cổ phiếu hoặc quỹ đầu tư cổ phiếu?</h4>
+            <div class="options">
+              <label><input type="radio" name="q5" value="1"> a) Không thoải mái chút nào</label>
+              <label><input type="radio" name="q5" value="2"> b) Hơi thoải mái</label>
+              <label><input type="radio" name="q5" value="3"> c) Rất thoải mái</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="q-index">Câu 6</div>
+            <h4>Khi nhắc đến từ “rủi ro”, từ nào sau đây xuất hiện trong đầu bạn?</h4>
+            <div class="options">
+              <label><input type="radio" name="q6" value="1"> a) Mất mát</label>
+              <label><input type="radio" name="q6" value="2"> b) Không an toàn</label>
+              <label><input type="radio" name="q6" value="3"> c) Cơ hội</label>
+              <label><input type="radio" name="q6" value="4"> d) Háo hức</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="q-index">Câu 7</div>
+            <h4>Chuyên gia TC dự đoán giá vàng, đồ trang sức, đồ sưu tầm và bất động sản (tài sản X) sẽ tăng giá; giá trái phiếu có thể giảm, tuy nhiên, TC cho rằng trái phiếu chính phủ sẽ không dịch chuyển quá nhiều và tương đối an toàn. Hầu hết tài sản đầu tư hiện tại của bạn là trái phiếu chính phủ lãi suất cao. Bạn sẽ:</h4>
+            <div class="options">
+              <label><input type="radio" name="q7" value="1"> a) Giữ trái phiếu</label>
+              <label><input type="radio" name="q7" value="2"> b) Bán trái phiếu, bỏ một nửa vào tiết kiệm ngân hàng và nửa còn lại vào tài sản X</label>
+              <label><input type="radio" name="q7" value="3"> c) Bán trái phiếu và dùng hết số tiền mua tài sản X</label>
+              <label><input type="radio" name="q7" value="4"> d) Bán trái phiếu, dồn hết tiền vào tài sản X và vay tiền để mua thêm</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="q-index">Câu 8</div>
+            <h4>Dưới đây là 4 trường hợp tốt nhất và xấu nhất, bạn sẽ chọn:</h4>
+            <div class="options">
+              <label><input type="radio" name="q8" value="1"> a) Lãi 4,000,000 trong trường hợp tốt nhất; lỗ 0 VND trong trường hợp xấu nhất</label>
+              <label><input type="radio" name="q8" value="2"> b) Lãi 20,000,000 trong trường hợp tốt nhất; lỗ 5,000,000 VND trong trường hợp xấu nhất</label>
+              <label><input type="radio" name="q8" value="3"> c) Lãi 50,000,000 trong trường hợp tốt nhất; lỗ 18,000,000 VND trong trường hợp xấu nhất</label>
+              <label><input type="radio" name="q8" value="4"> d) Lãi 100,000,000 trong trường hợp tốt nhất; lỗ 50,000,000 VND trong trường hợp xấu nhất</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="q-index">Câu 9</div>
+            <h4>Một ngày đẹp trời TC cho bạn 20,000,000 VND và TC cho bạn được lựa chọn:</h4>
+            <div class="options">
+              <label><input type="radio" name="q9" value="1"> a) 100% nhận thêm 10,000,000 VND</label>
+              <label><input type="radio" name="q9" value="3"> b) 50% để kiếm thêm 20,000,000 VND và 50% sẽ mất trắng</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="q-index">Câu 10</div>
+            <h4>Sau khóa học, TC cho bạn 20,000,000 VND và TC cho bạn được lựa chọn:</h4>
+            <div class="options">
+              <label><input type="radio" name="q10" value="1"> a) 100% lỗ 10,000,000 VND</label>
+              <label><input type="radio" name="q10" value="3"> b) 50% mất 20,000,000 VND và 50% không mất gì</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="q-index">Câu 11</div>
+            <h4>Một người trong gia đình để lại cho bạn 2,000,000,000 VND, trong di chúc quy định rằng bạn phải đầu tư TẤT CẢ số tiền này vào MỘT trong các lựa chọn sau. Bạn sẽ chọn:</h4>
+            <div class="options">
+              <label><input type="radio" name="q11" value="1"> a) Tiết kiệm ngân hàng</label>
+              <label><input type="radio" name="q11" value="2"> b) Một quỹ đầu tư cổ phiếu và trái phiếu</label>
+              <label><input type="radio" name="q11" value="3"> c) Một danh mục gồm 15 cổ phiếu tự chọn</label>
+              <label><input type="radio" name="q11" value="4"> d) Hàng hóa như vàng, bạc và dầu</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="q-index">Câu 12</div>
+            <h4>Nếu bạn phải đầu tư 400,000,000 VND, bạn sẽ chọn danh mục đầu tư nào sau đây?</h4>
+            <div class="options">
+              <label><input type="radio" name="q12" value="1"> a) 60% đầu tư rủi ro thấp 30% đầu tư rủi ro trung bình 10% đầu tư rủi ro cao</label>
+              <label><input type="radio" name="q12" value="2"> b) 30% đầu tư rủi ro thấp 40% đầu tư rủi ro trung bình 30% đầu tư rủi ro cao</label>
+              <label><input type="radio" name="q12" value="3"> c) 10% đầu tư rủi ro thấp 40% đầu tư rủi ro trung bình 50% đầu tư rủi ro cao</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="q-index">Câu 13</div>
+            <h4>Ông hàng xóm đáng tin cậy của bạn, một Youtuber giàu kinh nghiệm, đang tập hợp một nhóm các nhà đầu tư để tài trợ cho một nhóm khai thác vàng. Thương vụ có thể mang lại lợi nhuận lên đến 50, thậm chí 100 lần nếu thành công. Trong trường hợp thất bại, toàn bộ khoản đầu tư sẽ trở nên vô giá trị. Ông hàng xóm ước tính cơ hội thành công chỉ là 20%. Bạn sẽ đầu tư bao nhiêu?</h4>
+            <div class="options">
+              <label><input type="radio" name="q13" value="1"> a) Không đầu tư</label>
+              <label><input type="radio" name="q13" value="2"> b) Một tháng lương</label>
+              <label><input type="radio" name="q13" value="3"> c) Ba tháng lương</label>
+              <label><input type="radio" name="q13" value="4"> d) Sáu tháng lương</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột kết quả -->
+        <div class="score-panel">
+          <div class="score-header">
+            <div class="score-title">Kết quả & hình minh họa</div>
+            <div class="score-total">Tổng điểm: <span id="totalScore">-</span></div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-primary" onclick="calculateScore()">
+              <span>🔎</span><span>Tính điểm</span>
+            </button>
+            <button class="btn-ghost" onclick="resetForm()">
+              <span>🧹</span><span>Làm lại</span>
+            </button>
+          </div>
+
+          <div class="risk-visual" id="riskVisual">
+            <div class="risk-label">
+              <div class="risk-label-left">
+                <span class="icon" id="riskIcon">🛡️</span>
+                <span id="riskLabelText">Mức rủi ro: Chưa xác định</span>
+              </div>
+              <div class="risk-label-right">0 – 52 điểm</div>
+            </div>
+            <div class="risk-bar-wrapper">
+              <div class="risk-bar-fill" id="riskBarFill"></div>
+            </div>
+            <div class="risk-scale">
+              <span>Bảo thủ</span><span>Cân bằng</span><span>Mạo hiểm</span>
+            </div>
+            <div class="risk-circle-row">
+              <div class="risk-circle low" id="riskCircle">–</div>
+              <div class="risk-desc" id="riskDesc">
+                Hãy hoàn thành 13 câu hỏi và bấm “Tính điểm” để xem khẩu vị rủi ro của bạn.
+              </div>
+            </div>
+          </div>
+
+          <div class="result-text" id="result"></div>
+
+          <div class="portfolio-suggestion" id="portfolioBox">
+            <div><strong>Gợi ý kiểu danh mục tham khảo</strong> (tiền gửi, trái phiếu, vàng, cổ phiếu – minh họa, không phải khuyến nghị).</div>
+            <div id="portfolioText" style="margin-top:4px;"></div>
+            <div class="portfolio-tags" id="portfolioTags"></div>
+          </div>
+
+          <div class="disclaimer">
+            Bài trắc nghiệm được tạo ra với mục đích giúp nhà đầu tư cá nhân hiểu rõ hơn về khẩu vị rủi ro của bản thân; kết quả mà bạn tính được chỉ là mang tính chất tham khảo.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setTheme(theme){
+      document.documentElement.setAttribute('data-theme',theme);
+      const lightBtn=document.getElementById('lightBtn');
+      const darkBtn=document.getElementById('darkBtn');
+      if(theme==='light'){
+        lightBtn.classList.add('active');darkBtn.classList.remove('active');
+      }else{
+        darkBtn.classList.add('active');lightBtn.classList.remove('active');
+      }
+    }
+    function toggleTheme(){
+      const cur=document.documentElement.getAttribute('data-theme')||'light';
+      setTheme(cur==='light'?'dark':'light');
+    }
+    setTheme('light');
+
+    function calculateScore(){
+      let total=0,answered=0;
+      for(let i=1;i<=13;i++){
+        const checked=document.querySelector('input[name="q'+i+'"]:checked');
+        if(checked){total+=parseInt(checked.value,10);answered++;}
+      }
+      if(answered<13){
+        alert('Vui lòng trả lời đầy đủ 13 câu hỏi trước khi tính điểm.');
+        return;
+      }
+      document.getElementById('totalScore').textContent=total;
+
+      const riskVisual=document.getElementById('riskVisual');
+      const riskBarFill=document.getElementById('riskBarFill');
+      const riskCircle=document.getElementById('riskCircle');
+      const riskIcon=document.getElementById('riskIcon');
+      const riskLabelText=document.getElementById('riskLabelText');
+      const riskDesc=document.getElementById('riskDesc');
+      const resultDiv=document.getElementById('result');
+      const portfolioBox=document.getElementById('portfolioBox');
+      const portfolioText=document.getElementById('portfolioText');
+      const portfolioTags=document.getElementById('portfolioTags');
+
+      let level='',percent=0,message='';
+
+      if(total<=18){
+        level='low';
+        percent=18/52*100;
+        message='Bạn tuyệt đối không thích rủi ro khi đầu tư (nhà đầu tư bảo thủ), bạn có thể tham khảo danh mục đầu tư sau.';
+      }else if(total>=19 && total<=22){
+        level='low';
+        percent=22/52*100;
+        message='Bạn hơi ngại rủi ro khi đầu tư (dưới trung bình), bạn có thể tham khảo danh mục đầu tư sau.';
+      }else if(total>=23 && total<=28){
+        level='medium';
+        percent=28/52*100;
+        message='Bạn là nhà đầu tư trung bình, bạn có thể tham khảo danh mục đầu tư sau.';
+      }else if(total>=29 && total<=32){
+        level='high';
+        percent=32/52*100;
+        message='Bạn hơi mạo hiểm hơn bình thường, bạn có thể tham khảo danh mục đầu tư sau.';
+      }else{
+        level='high';
+        percent=52/52*100;
+        message='Bạn máu chiến quá rồi (nhà đầu tư mạo hiểm), bạn có thể tham khảo danh mục đầu tư sau.';
+      }
+
+      resultDiv.textContent= total + ' điểm · ' + message;
+
+      riskVisual.style.display='block';
+      riskBarFill.style.width=percent+'%';
+
+      if(level==='low'){
+        riskCircle.className='risk-circle low';
+        riskCircle.textContent='LOW';
+        riskIcon.textContent='🛡️';
+        riskLabelText.textContent='Mức rủi ro: Thận trọng';
+        riskDesc.textContent='Bạn ưu tiên bảo toàn vốn, rất nhạy cảm với thua lỗ; phù hợp chiến lược an toàn, biến động thấp.';
+      }else if(level==='medium'){
+        riskCircle.className='risk-circle medium';
+        riskCircle.textContent='MED';
+        riskIcon.textContent='⚖️';
+        riskLabelText.textContent='Mức rủi ro: Trung bình';
+        riskDesc.textContent='Bạn chấp nhận rủi ro vừa phải để tìm kiếm lợi nhuận cao hơn, nhưng vẫn muốn giữ phần tài sản an toàn.';
+      }else{
+        riskCircle.className='risk-circle high';
+        riskCircle.textContent='HIGH';
+        riskIcon.textContent='🔥';
+        riskLabelText.textContent='Mức rủi ro: Mạo hiểm';
+        riskDesc.textContent='Bạn chịu được biến động mạnh, sẵn sàng chấp nhận thua lỗ ngắn hạn để tìm kiếm tăng trưởng vốn cao.';
+      }
+
+      portfolioBox.style.display='block';
+      portfolioTags.innerHTML='';
+
+      if(level==='low'){
+        portfolioText.textContent='Gợi ý minh họa cho nhà đầu tư bảo thủ / dưới trung bình:';
+        portfolioTags.appendChild(makeTag('Tiền gửi tiết kiệm ~50–60%', 'low'));
+        portfolioTags.appendChild(makeTag('Trái phiếu chính phủ / chất lượng cao ~25–30%', 'low'));
+        portfolioTags.appendChild(makeTag('Vàng / tài sản phòng thủ ~10–15%', 'low'));
+        portfolioTags.appendChild(makeTag('Cổ phiếu / quỹ cổ phiếu ~10%', 'low'));
+      }else if(level==='medium'){
+        portfolioText.textContent='Gợi ý minh họa cho nhà đầu tư trung bình:';
+        portfolioTags.appendChild(makeTag('Tiền gửi tiết kiệm ~20–30%', 'medium'));
+        portfolioTags.appendChild(makeTag('Trái phiếu / quỹ trái phiếu ~25–30%', 'medium'));
+        portfolioTags.appendChild(makeTag('Vàng / tài sản phòng thủ ~15–20%', 'medium'));
+        portfolioTags.appendChild(makeTag('Cổ phiếu / quỹ cổ phiếu ~30–40%', 'medium'));
+      }else{
+        portfolioText.textContent='Gợi ý minh họa cho nhà đầu tư mạo hiểm / hơi mạo hiểm:';
+        portfolioTags.appendChild(makeTag('Tiền gửi tiết kiệm ~10–15%', 'high'));
+        portfolioTags.appendChild(makeTag('Trái phiếu / quỹ trái phiếu ~10–20%', 'high'));
+        portfolioTags.appendChild(makeTag('Vàng / tài sản biến động ~10–15%', 'high'));
+        portfolioTags.appendChild(makeTag('Cổ phiếu / quỹ cổ phiếu ~50–70%', 'high'));
+      }
+    }
+
+    function makeTag(text,level){
+      const span=document.createElement('span');
+      span.className='tag '+level;
+      span.textContent=text;
+      return span;
+    }
+
+    function resetForm(){
+      document.querySelectorAll('input[type="radio"]').forEach(i=>i.checked=false);
+      document.getElementById('totalScore').textContent='-';
+      document.getElementById('result').textContent='';
+      const riskVisual=document.getElementById('riskVisual');
+      const riskBarFill=document.getElementById('riskBarFill');
+      const riskCircle=document.getElementById('riskCircle');
+      const riskLabelText=document.getElementById('riskLabelText');
+      const riskDesc=document.getElementById('riskDesc');
+      const portfolioBox=document.getElementById('portfolioBox');
+      const portfolioTags=document.getElementById('portfolioTags');
+
+      riskVisual.style.display='none';
+      riskBarFill.style.width='0%';
+      riskCircle.className='risk-circle low';
+      riskCircle.textContent='–';
+      riskLabelText.textContent='Mức rủi ro: Chưa xác định';
+      riskDesc.textContent='Hãy hoàn thành 13 câu hỏi và bấm “Tính điểm” để xem khẩu vị rủi ro của bạn.';
+      portfolioBox.style.display='none';
+      portfolioTags.innerHTML='';
+    }
+  </script>
+</body>
+</html>
